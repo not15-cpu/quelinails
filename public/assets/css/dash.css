@@ -1,0 +1,52 @@
+:root {
+    --primary-color: #D81B60;
+    --secondary-color: #F8BBD0;
+    --accent-color: #C2185B;
+    --background-color: #FFF1F5;
+    --text-color: #2C2C2C;
+    --muted-text: #6D6D6D;
+    --nav-bg-color: #ffffff;
+    --nav-link-color: #D81B60;
+    --nav-link-hover: #AD1457;
+    --button-bg: #D81B60;
+    --button-hover: #AD1457;
+    --button-text: #ffffff;
+    --whatsapp-color: #25D366;
+    --footer-bg: #FCE4EC;
+    --footer-text: #880E4F;
+}
+
+.create-service{
+    width: 180px;
+    height: 35px;
+    margin-left: 1250px;
+    border: none;
+    border-radius: 10px;
+    background: var(--secondary-color);
+    transition: background .3s ease;
+    a{
+        color: var(--muted-text);
+        text-decoration: none;
+    }
+}
+.create-service:hover{
+    background: var(--button-hover);
+    a{
+        color: var(--button-text);
+    }
+}
+
+.edit{
+    background: var(--primary-color);
+}
+
+.desativar, .edit {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    a{
+        text-decoration: none;
+        color: #fff;
+    }
+}

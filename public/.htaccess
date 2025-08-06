@@ -1,0 +1,35 @@
+# Ativa o mecanismo de reescrita
+RewriteEngine On
+
+# Define o diretório base (ajuste se necessário)
+
+RewriteBase /quelinails/public/
+
+# Evita acesso a arquivos e diretórios reais
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redireciona tudo para index.php com parâmetro "url"
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Impede acesso a arquivos .ht*
+<Files ~ "^\.ht">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bloqueia acesso direto a arquivos sensíveis
+<FilesMatch "\.(env|git|sql|ini|log|sh|bak|inc|swp)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protege contra listagem de diretório
+Options -Indexes
+
+# Define cabeçalhos de segurança (opcional, mas recomendado)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
